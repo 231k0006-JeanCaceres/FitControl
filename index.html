@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Control – Quién pagó. Quién debe. Sin libretas.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1520;
+    --cream: #f7f5ef;
+    --lime: #b6f53c;
+    --text-soft: #c4c8cf;
+    --ink: #151a22;
+    --green-bg: #c9f5d9;
+    --green-tx: #0a7a3c;
+    --amber-bg: #fde7a8;
+    --amber-tx: #8a5a00;
+    --red-bg: #fbd5d8;
+    --red-tx: #c0182b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: "Outfit", system-ui, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 60px); }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .logo-mark { width: 40px; height: 40px; background: var(--lime); border-radius: 10px; display: grid; place-items: center; }
+  .logo-mark svg { width: 24px; height: 24px; }
+  .btn-outline {
+    color: var(--cream); text-decoration: none; font-weight: 500; font-size: 16px;
+    border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 13px 20px;
+    transition: background .2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.08); }
+
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center;
+    padding: clamp(60px, 9vw, 108px) 0 80px;
+  }
+  .tag {
+    display: inline-block; background: var(--lime); color: var(--ink);
+    font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+    padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
+  }
+  h1 {
+    font-family: "Unbounded", sans-serif; font-weight: 800;
+    font-size: clamp(38px, 5.6vw, 82px); line-height: .98; letter-spacing: -.045em;
+    text-transform: uppercase;
+  }
+  h1 .lime { color: var(--lime); display: block; }
+  .lead { margin-top: 36px; max-width: 30em; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.7; color: var(--text-soft); }
+  .btn {
+    display: inline-block; margin-top: 44px; background: var(--lime); color: var(--ink);
+    text-decoration: none; font-weight: 600; font-size: 19px; padding: 20px 40px; border-radius: 999px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(182,245,60,.25); }
+  a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+  .card {
+    background: var(--cream); color: var(--ink); border-radius: 30px; padding: 28px 24px 26px;
+    transform: rotate(1.6deg); box-shadow: 0 30px 70px rgba(0,0,0,.45);
+  }
+  .card-label { font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #555; margin: 0 0 18px 8px; }
+  .row {
+    background: #fff; border: 1px solid #e7e3d8; border-radius: 22px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 26px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  .row:last-child { margin-bottom: 0; }
+  .row:nth-child(2) { transform: translateX(-3px); }
+  .row:nth-child(4) { transform: translateX(-6px); }
+  .name { font-weight: 600; font-size: 21px; }
+  .due { color: #666; font-size: 17px; margin-top: 2px; }
+  .badge { font-weight: 600; font-size: 15px; padding: 8px 15px; border-radius: 999px; white-space: nowrap; }
+  .ok { background: var(--green-bg); color: var(--green-tx); }
+  .warn { background: var(--amber-bg); color: var(--amber-tx); }
+  .late { background: var(--red-bg); color: var(--red-tx); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 56px; }
+  }
+  @media (max-width: 480px) {
+    .name { font-size: 18px; }
+    .row { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f1520" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        FIT CONTROL
+      </div>
+      <a class="btn-outline" href="#">Iniciar sesión</a>
+    </header>
+
+    <main class="hero">
+      <section>
+        <span class="tag">Para gimnasios</span>
+        <h1>Quién pagó.<br>Quién debe.<span class="lime">Sin libretas.</span></h1>
+        <p class="lead">Fit Control lleva las mensualidades de tu gimnasio: ve al instante qué clientes están vigentes y cuáles tienen pagos vencidos.</p>
+        <a class="btn" href="#">Empezar ahora</a>
+      </section>
+
+      <aside class="card" aria-label="Ejemplo de clientes">
+        <p class="card-label">Ejemplo</p>
+        <div class="row">
+          <div><div class="name">Mariana López</div><div class="due">Vence en 24 días</div></div>
+          <span class="badge ok">Al día</span>
+        </div>
+        <div class="row">
+          <div><div class="name">Carlos Méndez</div><div class="due">Vence en 2 días</div></div>
+          <span class="badge warn">Por vencer</span>
+        </div>
+        <div class="row">
+          <div><div class="name">Sofía Ramírez</div><div class="due">Venció hace 6 días</div></div>
+          <span class="badge late">Vencido</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
